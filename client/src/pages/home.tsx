@@ -113,16 +113,16 @@ export default function Home() {
       <Section id="about">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <h2 className="text-4xl font-black mb-6 text-primary">Rosery Womens Abortion Clinic</h2>
+            <h2 className="text-4xl font-black mb-6 text-primary drop-shadow-sm">Rosery Womens Abortion Clinic</h2>
             <div className="space-y-6 text-foreground leading-relaxed text-xl font-bold">
               <p>
-                Terminate a pregnancy using <span className="text-primary">Abortion Pills</span> or <span className="text-primary">Surgical Abortions</span> at our private abortion clinic at Rosery Abortions Clinic in South Africa.
+                Terminate a pregnancy using <span className="text-primary font-black bg-primary/10 px-1 rounded">Abortion Pills</span> or <span className="text-primary font-black bg-primary/10 px-1 rounded">Surgical Abortions</span> at our private abortion clinic at <span className="text-primary font-black">Rosery Abortions Clinic</span> in South Africa.
               </p>
               <p>
-                Are you considering an abortion? Get in touch with our medical team for pre-abortion counselling to help you understand your options. We provide <span className="text-primary">confidential abortion services</span> because we understand the need for confidentiality and have a legal duty to protect your privacy.
+                Are you considering an abortion? Get in touch with our <span className="text-primary font-black">medical team</span> for pre-abortion counselling to help you understand your options. We provide <span className="text-primary font-black bg-primary/10 px-1 rounded">confidential abortion services</span> because we understand the need for confidentiality and have a legal duty to protect your privacy.
               </p>
               <p>
-                Our Central Abortions Clinic adheres to professional medical procedures and provides reliable after-care services for all our clients.
+                Our Central Abortions Clinic adheres to <span className="text-primary font-black">professional medical procedures</span> and provides <span className="text-primary font-black">reliable after-care services</span> for all our clients.
               </p>
             </div>
           </div>
