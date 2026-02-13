@@ -8,12 +8,12 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Phone, Mail, MapPin, CheckCircle, Heart, Shield, Clock, Pill, Stethoscope, Sparkles } from "lucide-react";
+import { Phone, Mail, MapPin, Heart, Shield, Clock, Pill, Stethoscope, Sparkles } from "lucide-react";
 
 export default function Home() {
   const scrollToContact = () => {
-    const element = document.getElementById('contact');
-    if (element) element.scrollIntoView({ behavior: 'smooth' });
+    // Navigate to contact page instead of scrolling
+    window.location.href = '/contact';
   };
 
   return (
@@ -21,21 +21,25 @@ export default function Home() {
       {/* Navigation */}
       <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 items-center justify-between mx-auto px-4">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 bg-primary rounded-full flex items-center justify-center">
-              <Heart className="h-5 w-5 text-white" />
+          <Link href="/">
+            <div className="flex items-center gap-2 cursor-pointer">
+              <div className="h-8 w-8 bg-primary rounded-full flex items-center justify-center">
+                <Heart className="h-5 w-5 text-white" />
+              </div>
+              <span className="text-xl font-heading font-bold text-primary">Rosery Womens Clinic</span>
             </div>
-            <span className="text-xl font-heading font-bold text-primary">Rosery Womens Clinic</span>
-          </div>
+          </Link>
           <nav className="hidden md:flex gap-6 text-sm font-medium">
             <a href="#services" className="hover:text-primary transition-colors">Services</a>
             <a href="#about" className="hover:text-primary transition-colors">About</a>
             <a href="#faq" className="hover:text-primary transition-colors">FAQ</a>
-            <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
+            <Link href="/contact" className="hover:text-primary transition-colors">Contact</Link>
           </nav>
-          <Button onClick={scrollToContact} size="sm" className="hidden md:inline-flex bg-primary hover:bg-primary/90">
-            Book Appointment
-          </Button>
+          <Link href="/contact">
+            <Button size="sm" className="hidden md:inline-flex bg-primary hover:bg-primary/90">
+              Book Appointment
+            </Button>
+          </Link>
         </div>
       </header>
 
@@ -60,9 +64,11 @@ export default function Home() {
               We provide professional, private, and safe abortion services. Our registered medical professionals are here to support you with care and understanding.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button onClick={scrollToContact} size="lg" className="bg-primary hover:bg-primary/90 text-lg h-12 px-8 shadow-lg shadow-primary/20">
-                Contact Us Now
-              </Button>
+              <Link href="/contact">
+                <Button size="lg" className="bg-primary hover:bg-primary/90 text-lg h-12 px-8 shadow-lg shadow-primary/20">
+                  Contact Us Now
+                </Button>
+              </Link>
               <Button variant="outline" size="lg" className="text-lg h-12 px-8 border-primary/20 hover:bg-primary/5 text-primary">
                 Learn More
               </Button>
@@ -142,32 +148,37 @@ export default function Home() {
             {
               title: "Medical Abortion (Pills)",
               desc: "If you need to have an abortion in the comfort of your home, order our abortion pills. Suitable for early pregnancy.",
-              icon: Pill
+              icon: Pill,
+              link: "/services/medical-abortion"
             },
             {
               title: "Surgical Abortion",
               desc: "Performed in a controlled medical environment. A quicker procedure for those who prefer it or for later trimesters.",
-              icon: Stethoscope
+              icon: Stethoscope,
+              link: "/services/surgical-abortion"
             },
             {
               title: "Womb Cleaning",
               desc: "Professional womb cleaning services and after-care to ensure your health and safety following any procedure.",
-              icon: Sparkles
+              icon: Sparkles,
+              link: "/services/womb-cleaning"
             }
           ].map((service, i) => (
-            <Card key={i} className="border-none shadow-md hover:shadow-xl transition-all duration-300 bg-white/80 backdrop-blur-sm hover:-translate-y-1">
-              <CardHeader>
-                <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 text-primary">
-                  <service.icon className="h-6 w-6" />
-                </div>
-                <CardTitle className="text-xl text-foreground font-semibold">{service.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-base leading-relaxed text-muted-foreground/80 font-normal">
-                  {service.desc}
-                </CardDescription>
-              </CardContent>
-            </Card>
+            <Link key={i} href={service.link}>
+              <Card className="border-none shadow-md hover:shadow-xl transition-all duration-300 bg-white/80 backdrop-blur-sm hover:-translate-y-1 cursor-pointer group">
+                <CardHeader>
+                  <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                    <service.icon className="h-6 w-6" />
+                  </div>
+                  <CardTitle className="text-xl text-foreground font-semibold group-hover:text-primary transition-colors">{service.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription className="text-base leading-relaxed text-muted-foreground/80 font-normal">
+                    {service.desc}
+                  </CardDescription>
+                </CardContent>
+              </Card>
+            </Link>
           ))}
         </div>
       </Section>
@@ -196,73 +207,6 @@ export default function Home() {
               </AccordionContent>
             </AccordionItem>
           </Accordion>
-        </div>
-      </Section>
-
-      {/* Contact */}
-      <Section id="contact" className="bg-primary text-primary-foreground rounded-t-[3rem] mt-12 pb-24">
-        <div className="grid md:grid-cols-2 gap-12 pt-12">
-          <div>
-            <h2 className="text-3xl font-bold mb-6 text-white">Get In Touch</h2>
-            <p className="mb-8 text-primary-foreground/90 text-lg font-light">
-              We are here to help you. Contact us for a confidential consultation or to book an appointment.
-            </p>
-            
-            <div className="space-y-6">
-              <div className="flex items-center gap-4 group">
-                <div className="h-12 w-12 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm group-hover:bg-white/20 transition-colors">
-                  <Phone className="h-6 w-6" />
-                </div>
-                <div>
-                  <p className="font-medium text-primary-foreground/70">Call or WhatsApp</p>
-                  <p className="text-xl font-bold">067 790 3868</p>
-                </div>
-              </div>
-              
-              <div className="flex items-center gap-4 group">
-                <div className="h-12 w-12 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm group-hover:bg-white/20 transition-colors">
-                  <Mail className="h-6 w-6" />
-                </div>
-                <div>
-                  <p className="font-medium text-primary-foreground/70">Email Us</p>
-                  <p className="text-xl font-bold">roserywomensclinic@gmail.com</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4 group">
-                <div className="h-12 w-12 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm group-hover:bg-white/20 transition-colors">
-                  <MapPin className="h-6 w-6" />
-                </div>
-                <div>
-                  <p className="font-medium text-primary-foreground/70">Location</p>
-                  <p className="text-xl font-bold">South Africa</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div className="bg-white p-8 rounded-2xl text-foreground shadow-xl">
-             <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-               <div>
-                 <label className="block text-sm font-medium mb-1 ml-1">Name (Optional)</label>
-                 <input className="w-full p-3 rounded-xl border bg-background focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="Your name" />
-               </div>
-               <div>
-                 <label className="block text-sm font-medium mb-1 ml-1">Phone Number</label>
-                 <input className="w-full p-3 rounded-xl border bg-background focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="Your phone number" />
-               </div>
-               <div>
-                 <label className="block text-sm font-medium mb-1 ml-1">Message</label>
-                 <textarea className="w-full p-3 rounded-xl border bg-background h-32 focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none" placeholder="How can we help you?" />
-               </div>
-               <Button className="w-full bg-primary hover:bg-primary/90 text-lg h-12 rounded-xl shadow-lg shadow-primary/20">
-                 Send Message
-               </Button>
-               <p className="text-xs text-center text-muted-foreground mt-4">
-                 Your information is kept 100% confidential.
-               </p>
-             </form>
-          </div>
         </div>
       </Section>
 
