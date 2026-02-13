@@ -48,6 +48,12 @@
   --font-heading: "Outfit", sans-serif;
 
   --radius: 0.75rem;
+
+  @keyframes aurora {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
 }
 
 @layer base {
@@ -59,5 +65,13 @@
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading font-medium tracking-tight;
+  }
+}
+
+@layer utilities {
+  .animate-aurora {
+    background: linear-gradient(-45deg, #fff0f5, #ffe6f0, #ffd9ea, #fff0f5);
+    background-size: 400% 400%;
+    animation: aurora 15s ease infinite;
   }
 }
