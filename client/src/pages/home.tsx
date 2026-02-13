@@ -21,7 +21,10 @@ export default function Home() {
   const images = [
     "/hero-doctor.png",
     "/hero-reception.png",
-    "/hero-recovery.png"
+    "/hero-recovery.png",
+    ...Array.from({ length: 10 }, (_, i) => `/clinic-interior_${i + 1}.jpg`),
+    ...Array.from({ length: 10 }, (_, i) => `/clinic-doctor_${i + 1}.jpg`),
+    ...Array.from({ length: 9 }, (_, i) => `/clinic-patient_${i + 1}.jpg`),
   ];
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
