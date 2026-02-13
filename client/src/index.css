@@ -19,7 +19,7 @@
   --color-popover: hsl(0 0% 100%);
   --color-popover-foreground: hsl(340 10% 20%);
 
-  --color-primary: hsl(330 60% 65%); /* Calming Medium Pink */
+  --color-primary: hsl(330 80% 60%); /* INCREASED SATURATION FOR BOLDNESS */
   --color-primary-foreground: hsl(0 0% 100%);
 
   --color-secondary: hsl(330 30% 94%); /* Very light pink accent */
@@ -67,7 +67,7 @@
   }
   h1, h2, h3, h4, h5, h6 {
     /* Using serif for headings for elegance */
-    @apply font-heading font-semibold tracking-wide; 
+    @apply font-heading font-black tracking-wide; /* BOLDER WEIGHT */
   }
   
   /* Making headings distinctively larger/more stylistic */
@@ -75,10 +75,13 @@
     @apply text-5xl md:text-7xl font-bold italic;
   }
   h2 {
-    @apply text-3xl md:text-4xl;
+    @apply text-3xl md:text-4xl font-bold;
   }
   h3 {
-    @apply text-2xl md:text-3xl;
+    @apply text-2xl md:text-3xl font-bold;
+  }
+  p {
+    @apply font-bold; /* BOLDER BODY TEXT */
   }
 }
 

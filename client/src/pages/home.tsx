@@ -9,12 +9,30 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Phone, Mail, MapPin, Heart, Shield, Clock, Pill, Stethoscope, Sparkles } from "lucide-react";
+import { useState, useEffect } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 
 export default function Home() {
   const scrollToContact = () => {
     // Navigate to contact page instead of scrolling
     window.location.href = '/contact';
   };
+
+  const images = [
+    "/hero-doctor.png",
+    "/hero-reception.png",
+    "/hero-recovery.png"
+  ];
+
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
+    }, 1500); // Change every 1.5 seconds
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col animate-aurora">
@@ -26,17 +44,17 @@ export default function Home() {
               <div className="h-8 w-8 bg-primary rounded-full flex items-center justify-center">
                 <Heart className="h-5 w-5 text-white" />
               </div>
-              <span className="text-xl font-heading font-bold text-primary">Rosery Womens Clinic</span>
+              <span className="text-xl font-heading font-black text-primary tracking-wide">Rosery Womens Clinic</span>
             </div>
           </Link>
-          <nav className="hidden md:flex gap-6 text-sm font-medium">
-            <a href="#services" className="hover:text-primary transition-colors">Services</a>
-            <a href="#about" className="hover:text-primary transition-colors">About</a>
-            <a href="#faq" className="hover:text-primary transition-colors">FAQ</a>
-            <Link href="/contact" className="hover:text-primary transition-colors">Contact</Link>
+          <nav className="hidden md:flex gap-6 text-sm font-bold tracking-wide">
+            <a href="#services" className="hover:text-primary transition-colors uppercase">Services</a>
+            <a href="#about" className="hover:text-primary transition-colors uppercase">About</a>
+            <a href="#faq" className="hover:text-primary transition-colors uppercase">FAQ</a>
+            <Link href="/contact" className="hover:text-primary transition-colors uppercase">Contact</Link>
           </nav>
           <Link href="/contact">
-            <Button size="sm" className="hidden md:inline-flex bg-primary hover:bg-primary/90">
+            <Button size="sm" className="hidden md:inline-flex bg-primary hover:bg-primary/90 font-bold uppercase tracking-wider">
               Book Appointment
             </Button>
           </Link>
@@ -44,38 +62,45 @@ export default function Home() {
       </header>
 
       {/* Hero Section */}
-      <div className="relative overflow-hidden">
+      <div className="relative overflow-hidden h-[600px] md:h-[700px]">
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent z-10" />
-          <img 
-            src="/hero-doctor.png" 
-            alt="Doctor in clinic" 
-            className="w-full h-full object-cover object-center opacity-80"
-          />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent z-10" />
+          <AnimatePresence mode="popLayout">
+            <motion.img 
+              key={currentImageIndex}
+              src={images[currentImageIndex]} 
+              initial={{ opacity: 0, scale: 1.1 }}
+              animate={{ opacity: 0.8, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8 }}
+              alt="Rosery Clinic" 
+              className="absolute inset-0 w-full h-full object-cover object-center"
+            />
+          </AnimatePresence>
         </div>
         
-        <Section className="relative z-20 pt-20 pb-32 md:pt-32 md:pb-40">
-          <div className="max-w-2xl">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-foreground tracking-tight leading-tight">
+        <Section className="relative z-20 pt-20 pb-32 md:pt-32 md:pb-40 h-full flex flex-col justify-center">
+          <div className="max-w-3xl">
+            <h1 className="text-5xl md:text-7xl font-black mb-6 text-foreground tracking-tight leading-tight drop-shadow-sm">
               Safe & Confidential <br/>
-              <span className="text-primary">Womens Health Care</span>
+              <span className="text-primary italic">Womens Health Care</span>
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed font-light">
+            <p className="text-lg md:text-xl text-foreground font-bold mb-8 leading-relaxed max-w-xl">
               We provide professional, private, and safe abortion services. Our registered medical professionals are here to support you with care and understanding.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link href="/contact">
-                <Button size="lg" className="bg-primary hover:bg-primary/90 text-lg h-12 px-8 shadow-lg shadow-primary/20">
+                <Button size="lg" className="bg-primary hover:bg-primary/90 text-xl h-14 px-10 shadow-xl shadow-primary/30 font-black uppercase tracking-wide transform hover:scale-105 transition-all">
                   Contact Us Now
                 </Button>
               </Link>
-              <Button variant="outline" size="lg" className="text-lg h-12 px-8 border-primary/20 hover:bg-primary/5 text-primary">
+              <Button variant="outline" size="lg" className="text-xl h-14 px-10 border-2 border-primary text-primary font-bold hover:bg-primary hover:text-white uppercase tracking-wide">
                 Learn More
               </Button>
             </div>
-            <div className="mt-8 flex items-center gap-2 text-sm font-medium text-muted-foreground">
-              <Shield className="h-4 w-4 text-primary" />
-              <span>100% Confidential & Private</span>
+            <div className="mt-8 flex items-center gap-2 text-base font-bold text-primary">
+              <Shield className="h-5 w-5 fill-primary/20" />
+              <span className="uppercase tracking-widest">100% Confidential & Private</span>
             </div>
           </div>
         </Section>
@@ -85,48 +110,48 @@ export default function Home() {
       <Section id="about">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <h2 className="text-3xl font-bold mb-6">Rosery Womens Abortion Clinic</h2>
-            <div className="space-y-4 text-muted-foreground leading-relaxed text-lg font-light">
+            <h2 className="text-4xl font-black mb-6 text-primary">Rosery Womens Abortion Clinic</h2>
+            <div className="space-y-6 text-foreground leading-relaxed text-xl font-bold">
               <p>
-                Terminate a pregnancy using Abortion Pills or Surgical Abortions at our private abortion clinic at Rosery Abortions Clinic in South Africa.
+                Terminate a pregnancy using <span className="text-primary">Abortion Pills</span> or <span className="text-primary">Surgical Abortions</span> at our private abortion clinic at Rosery Abortions Clinic in South Africa.
               </p>
               <p>
-                Are you considering an abortion? Get in touch with our medical team for pre-abortion counselling to help you understand your options. We provide confidential abortion services because we understand the need for confidentiality and have a legal duty to protect your privacy.
+                Are you considering an abortion? Get in touch with our medical team for pre-abortion counselling to help you understand your options. We provide <span className="text-primary">confidential abortion services</span> because we understand the need for confidentiality and have a legal duty to protect your privacy.
               </p>
               <p>
                 Our Central Abortions Clinic adheres to professional medical procedures and provides reliable after-care services for all our clients.
               </p>
             </div>
           </div>
-          <div className="bg-white/50 backdrop-blur-sm p-8 rounded-3xl relative overflow-hidden border border-white/40 shadow-sm">
-             <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl" />
-             <div className="absolute bottom-0 left-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl" />
-             <div className="relative z-10 space-y-6">
+          <div className="bg-white/50 backdrop-blur-sm p-8 rounded-3xl relative overflow-hidden border-2 border-white/60 shadow-xl">
+             <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full blur-3xl" />
+             <div className="absolute bottom-0 left-0 w-32 h-32 bg-primary/20 rounded-full blur-3xl" />
+             <div className="relative z-10 space-y-8">
                <div className="flex items-start gap-4">
-                 <div className="h-10 w-10 bg-white rounded-xl shadow-sm flex items-center justify-center shrink-0">
-                   <Shield className="h-6 w-6 text-primary" />
+                 <div className="h-12 w-12 bg-white rounded-xl shadow-md flex items-center justify-center shrink-0 border border-primary/20">
+                   <Shield className="h-7 w-7 text-primary" />
                  </div>
                  <div>
-                   <h3 className="font-bold text-lg mb-1">Safe & Tested</h3>
-                   <p className="text-sm text-muted-foreground">We only use safe and tested drugs administered by registered professionals.</p>
+                   <h3 className="font-black text-xl mb-1 text-primary">Safe & Tested</h3>
+                   <p className="text-base font-bold text-muted-foreground">We only use safe and tested drugs administered by registered professionals.</p>
                  </div>
                </div>
                <div className="flex items-start gap-4">
-                 <div className="h-10 w-10 bg-white rounded-xl shadow-sm flex items-center justify-center shrink-0">
-                   <Clock className="h-6 w-6 text-primary" />
+                 <div className="h-12 w-12 bg-white rounded-xl shadow-md flex items-center justify-center shrink-0 border border-primary/20">
+                   <Clock className="h-7 w-7 text-primary" />
                  </div>
                  <div>
-                   <h3 className="font-bold text-lg mb-1">Quick Procedure</h3>
-                   <p className="text-sm text-muted-foreground">Quick and pain-free options available depending on pregnancy length.</p>
+                   <h3 className="font-black text-xl mb-1 text-primary">Quick Procedure</h3>
+                   <p className="text-base font-bold text-muted-foreground">Quick and pain-free options available depending on pregnancy length.</p>
                  </div>
                </div>
                <div className="flex items-start gap-4">
-                 <div className="h-10 w-10 bg-white rounded-xl shadow-sm flex items-center justify-center shrink-0">
-                   <Heart className="h-6 w-6 text-primary" />
+                 <div className="h-12 w-12 bg-white rounded-xl shadow-md flex items-center justify-center shrink-0 border border-primary/20">
+                   <Heart className="h-7 w-7 text-primary" />
                  </div>
                  <div>
-                   <h3 className="font-bold text-lg mb-1">Caring Staff</h3>
-                   <p className="text-sm text-muted-foreground">We are here to help you without judgment.</p>
+                   <h3 className="font-black text-xl mb-1 text-primary">Caring Staff</h3>
+                   <p className="text-base font-bold text-muted-foreground">We are here to help you without judgment.</p>
                  </div>
                </div>
              </div>
@@ -135,15 +160,15 @@ export default function Home() {
       </Section>
 
       {/* Services */}
-      <Section id="services" className="bg-white/40 backdrop-blur-sm rounded-3xl mx-4 md:mx-auto max-w-7xl my-8">
-        <div className="text-center max-w-2xl mx-auto mb-16 pt-8">
-          <h2 className="text-3xl font-bold mb-4">Our Services</h2>
-          <p className="text-muted-foreground">
+      <Section id="services" className="bg-white/40 backdrop-blur-md rounded-3xl mx-4 md:mx-auto max-w-7xl my-8 border border-white/50 shadow-2xl">
+        <div className="text-center max-w-2xl mx-auto mb-16 pt-12">
+          <h2 className="text-4xl font-black mb-4 text-primary">Our Services</h2>
+          <p className="text-foreground text-xl font-bold">
             We provide comprehensive reproductive health services tailored to your needs.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 pb-8">
+        <div className="grid md:grid-cols-3 gap-8 pb-12 px-8">
           {[
             {
               title: "Medical Abortion (Pills)",
@@ -165,15 +190,15 @@ export default function Home() {
             }
           ].map((service, i) => (
             <Link key={i} href={service.link}>
-              <Card className="border-none shadow-md hover:shadow-xl transition-all duration-300 bg-white/80 backdrop-blur-sm hover:-translate-y-1 cursor-pointer group">
+              <Card className="border-2 border-transparent hover:border-primary/30 shadow-lg hover:shadow-2xl transition-all duration-300 bg-white/70 backdrop-blur-sm hover:-translate-y-2 cursor-pointer group h-full">
                 <CardHeader>
-                  <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
-                    <service.icon className="h-6 w-6" />
+                  <div className="h-16 w-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-300 shadow-inner">
+                    <service.icon className="h-8 w-8" />
                   </div>
-                  <CardTitle className="text-xl text-foreground font-semibold group-hover:text-primary transition-colors">{service.title}</CardTitle>
+                  <CardTitle className="text-2xl text-foreground font-black group-hover:text-primary transition-colors">{service.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <CardDescription className="text-base leading-relaxed text-muted-foreground/80 font-normal">
+                  <CardDescription className="text-lg leading-relaxed text-muted-foreground font-bold">
                     {service.desc}
                   </CardDescription>
                 </CardContent>
@@ -185,24 +210,24 @@ export default function Home() {
 
       {/* FAQ */}
       <Section id="faq">
-        <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
+        <h2 className="text-4xl font-black mb-8 text-center text-primary">Frequently Asked Questions</h2>
         <div className="max-w-3xl mx-auto">
           <Accordion type="single" collapsible className="w-full space-y-4">
-            <AccordionItem value="item-1" className="border-none bg-white/50 rounded-xl px-4">
-              <AccordionTrigger className="text-left text-lg font-medium hover:no-underline hover:text-primary">Is having an abortion safe?</AccordionTrigger>
-              <AccordionContent className="text-muted-foreground text-base leading-relaxed pb-4">
+            <AccordionItem value="item-1" className="border-none bg-white/60 rounded-xl px-6 py-2 shadow-sm">
+              <AccordionTrigger className="text-left text-xl font-black hover:no-underline text-foreground hover:text-primary transition-colors">Is having an abortion safe?</AccordionTrigger>
+              <AccordionContent className="text-muted-foreground text-lg font-bold leading-relaxed pb-4">
                 Yes. Having an abortion is safe, and very few women experience complications. Having an abortion poses fewer risks to a woman than going through pregnancy and birth. We only use safe methods administered by professionals.
               </AccordionContent>
             </AccordionItem>
-            <AccordionItem value="item-2" className="border-none bg-white/50 rounded-xl px-4">
-              <AccordionTrigger className="text-left text-lg font-medium hover:no-underline hover:text-primary">Will it affect my ability to get pregnant later?</AccordionTrigger>
-              <AccordionContent className="text-muted-foreground text-base leading-relaxed pb-4">
+            <AccordionItem value="item-2" className="border-none bg-white/60 rounded-xl px-6 py-2 shadow-sm">
+              <AccordionTrigger className="text-left text-xl font-black hover:no-underline text-foreground hover:text-primary transition-colors">Will it affect my ability to get pregnant later?</AccordionTrigger>
+              <AccordionContent className="text-muted-foreground text-lg font-bold leading-relaxed pb-4">
                 Uncomplicated abortion poses virtually no risk to a woman's future reproductive health, as shown by numerous studies. There is no proven connection between abortion and future infertility or pregnancy complications.
               </AccordionContent>
             </AccordionItem>
-            <AccordionItem value="item-3" className="border-none bg-white/50 rounded-xl px-4">
-              <AccordionTrigger className="text-left text-lg font-medium hover:no-underline hover:text-primary">Medical vs Surgical: Which should I choose?</AccordionTrigger>
-              <AccordionContent className="text-muted-foreground text-base leading-relaxed pb-4">
+            <AccordionItem value="item-3" className="border-none bg-white/60 rounded-xl px-6 py-2 shadow-sm">
+              <AccordionTrigger className="text-left text-xl font-black hover:no-underline text-foreground hover:text-primary transition-colors">Medical vs Surgical: Which should I choose?</AccordionTrigger>
+              <AccordionContent className="text-muted-foreground text-lg font-bold leading-relaxed pb-4">
                 The choice is personal. Medical abortion (pills) allows you to experience it in the privacy of your home and is often preferred for early pregnancy. Surgical abortion is quicker, performed in a clinic with one visit, and preferred by those who want the procedure done under medical supervision immediately.
               </AccordionContent>
             </AccordionItem>
@@ -210,9 +235,9 @@ export default function Home() {
         </div>
       </Section>
 
-      <footer className="bg-background py-8 text-center text-muted-foreground text-sm border-t">
+      <footer className="bg-background py-12 text-center text-muted-foreground text-base font-bold border-t border-primary/10">
         <p>© {new Date().getFullYear()} Rosery Womens Clinic. All rights reserved.</p>
-        <p className="mt-2">Proudly created with care.</p>
+        <p className="mt-2 text-primary uppercase tracking-widest text-xs">Proudly created with care</p>
       </footer>
     </div>
   );
