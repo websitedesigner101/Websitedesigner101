@@ -50,7 +50,7 @@ export default function SurgicalAbortion() {
           <div className="order-1 md:order-2 relative group">
             <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-blue-200/20 rounded-full blur-3xl opacity-50 group-hover:opacity-75 transition-opacity" />
             <img 
-              src="/service-surgical.png" 
+              src="/hero-surgical-abortion.jpg" 
               alt="Surgical Clinic Room" 
               className="relative rounded-3xl shadow-2xl w-full object-cover aspect-[4/5] md:aspect-square transform group-hover:scale-[1.02] transition-transform duration-500"
             />
