@@ -84,7 +84,8 @@
 
 @layer utilities {
   .animate-aurora {
-    background: linear-gradient(-45deg, #fff0f5, #ffe6f0, #ffd9ea, #fff0f5);
+    /* Made colors slightly more saturated for better visibility while keeping soft pink theme */
+    background: linear-gradient(-45deg, #fff0f5, #fce4ec, #f8bbd0, #fce4ec, #fff0f5);
     background-size: 400% 400%;
     animation: aurora 15s ease infinite;
   }
