@@ -4,6 +4,8 @@ import { Section } from "@/components/ui/section";
 import { Heart, ArrowLeft, Phone, Mail, MapPin } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
+import { Footer } from "@/components/Footer";
+
 export default function Contact() {
   const { toast } = useToast();
 
@@ -123,6 +125,7 @@ export default function Contact() {
           </div>
         </div>
       </Section>
+      <Footer />
     </div>
   );
 }
