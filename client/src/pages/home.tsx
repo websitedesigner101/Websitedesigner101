@@ -8,7 +8,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Phone, Mail, MapPin, Heart, Shield, Clock, Pill, Stethoscope, Sparkles } from "lucide-react";
+import { Phone, Mail, MapPin, Heart, Shield, Clock, Pill, Stethoscope, Sparkles, Facebook, Twitter, Instagram } from "lucide-react";
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -62,25 +62,9 @@ export default function Home() {
       </header>
 
       {/* Hero Section */}
-      <div className="relative overflow-hidden h-[600px] md:h-[700px]">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent z-10" />
-          <AnimatePresence mode="popLayout">
-            <motion.img 
-              key={currentImageIndex}
-              src={images[currentImageIndex]} 
-              initial={{ opacity: 0, scale: 1.1 }}
-              animate={{ opacity: 0.8, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.8 }}
-              alt="Rosery Clinic" 
-              className="absolute inset-0 w-full h-full object-cover object-center"
-            />
-          </AnimatePresence>
-        </div>
-        
-        <Section className="relative z-20 pt-20 pb-32 md:pt-32 md:pb-40 h-full flex flex-col justify-center">
-          <div className="max-w-3xl">
+      <div className="relative overflow-hidden min-h-[700px] flex items-center">
+         <Section className="relative z-20 pt-20 pb-20 md:pt-32 md:pb-32 grid md:grid-cols-2 gap-12 items-center">
+          <div className="order-2 md:order-1">
             <h1 className="text-5xl md:text-7xl font-black mb-6 text-foreground tracking-tight leading-tight drop-shadow-sm">
               Safe & Confidential <br/>
               <span className="text-primary italic">Womens Health Care</span>
@@ -101,6 +85,34 @@ export default function Home() {
             <div className="mt-8 flex items-center gap-2 text-base font-bold text-primary">
               <Shield className="h-5 w-5 fill-primary/20" />
               <span className="uppercase tracking-widest">100% Confidential & Private</span>
+            </div>
+          </div>
+
+          {/* New Modern Card Layout for Image Carousel */}
+          <div className="order-1 md:order-2">
+            <div className="relative bg-white p-6 rounded-[2.5rem] shadow-2xl transform rotate-3 hover:rotate-0 transition-all duration-500 border border-white/50 backdrop-blur-sm">
+               <div className="aspect-[4/5] md:aspect-square relative overflow-hidden rounded-3xl bg-gray-100">
+                  <AnimatePresence mode="popLayout">
+                    <motion.img 
+                      key={currentImageIndex}
+                      src={images[currentImageIndex]} 
+                      initial={{ opacity: 0, scale: 1.1 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.5 }}
+                      alt="Rosery Clinic" 
+                      className="absolute inset-0 w-full h-full object-cover object-center"
+                    />
+                  </AnimatePresence>
+                  
+                  {/* Floating badge */}
+                  <div className="absolute bottom-6 left-6 bg-white/90 backdrop-blur-md py-3 px-6 rounded-2xl shadow-lg border border-white">
+                    <div className="flex items-center gap-2">
+                      <div className="h-3 w-3 bg-green-500 rounded-full animate-pulse" />
+                      <span className="text-sm font-black text-foreground uppercase tracking-wider">Open Now</span>
+                    </div>
+                  </div>
+               </div>
             </div>
           </div>
         </Section>
@@ -235,9 +247,82 @@ export default function Home() {
         </div>
       </Section>
 
-      <footer className="bg-background py-12 text-center text-muted-foreground text-base font-bold border-t border-primary/10">
-        <p>© {new Date().getFullYear()} Rosery Womens Clinic. All rights reserved.</p>
-        <p className="mt-2 text-primary uppercase tracking-widest text-xs">Proudly created with care</p>
+      {/* Expanded Modern Footer */}
+      <footer className="bg-white/80 backdrop-blur-md pt-20 pb-10 border-t border-primary/10 mt-20">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-4 gap-12 mb-16">
+            <div className="space-y-6">
+              <div className="flex items-center gap-2">
+                <div className="h-8 w-8 bg-primary rounded-full flex items-center justify-center">
+                  <Heart className="h-5 w-5 text-white" />
+                </div>
+                <span className="text-xl font-heading font-black text-primary tracking-wide">Rosery Womens Clinic</span>
+              </div>
+              <p className="text-muted-foreground font-bold leading-relaxed">
+                Safe, confidential, and professional reproductive health services for women. We are here to support you.
+              </p>
+              <div className="flex gap-4">
+                <div className="h-10 w-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors cursor-pointer text-primary">
+                  <Facebook className="h-5 w-5" />
+                </div>
+                <div className="h-10 w-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors cursor-pointer text-primary">
+                  <Twitter className="h-5 w-5" />
+                </div>
+                <div className="h-10 w-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors cursor-pointer text-primary">
+                  <Instagram className="h-5 w-5" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-xl font-black mb-6 text-foreground">Services</h3>
+              <ul className="space-y-4 font-bold text-muted-foreground">
+                <li><a href="/services/medical-abortion" className="hover:text-primary transition-colors">Abortion Pills</a></li>
+                <li><a href="/services/surgical-abortion" className="hover:text-primary transition-colors">Surgical Procedures</a></li>
+                <li><a href="/services/womb-cleaning" className="hover:text-primary transition-colors">Womb Cleaning</a></li>
+                <li><a href="#about" className="hover:text-primary transition-colors">Consultations</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-xl font-black mb-6 text-foreground">Quick Links</h3>
+              <ul className="space-y-4 font-bold text-muted-foreground">
+                <li><a href="/" className="hover:text-primary transition-colors">Home</a></li>
+                <li><a href="#about" className="hover:text-primary transition-colors">About Us</a></li>
+                <li><a href="#faq" className="hover:text-primary transition-colors">FAQ</a></li>
+                <li><a href="/contact" className="hover:text-primary transition-colors">Book Appointment</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-xl font-black mb-6 text-foreground">Contact</h3>
+              <ul className="space-y-4 font-bold text-muted-foreground">
+                <li className="flex items-start gap-3">
+                  <Phone className="h-5 w-5 text-primary shrink-0 mt-1" />
+                  <span>067 790 3868</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Mail className="h-5 w-5 text-primary shrink-0 mt-1" />
+                  <span>roserywomensclinic@gmail.com</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <MapPin className="h-5 w-5 text-primary shrink-0 mt-1" />
+                  <span>South Africa</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Clock className="h-5 w-5 text-primary shrink-0 mt-1" />
+                  <span>Mon-Sat: 8am - 6pm<br/>Sun: 9am - 2pm</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="border-t border-primary/10 pt-8 text-center">
+            <p className="text-muted-foreground font-bold">
+              © {new Date().getFullYear()} Rosery Womens Clinic. All rights reserved. <span className="mx-2">•</span> Privacy Policy <span className="mx-2">•</span> Terms of Service
+            </p>
+          </div>
+        </div>
       </footer>
     </div>
   );
