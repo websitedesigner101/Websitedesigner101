@@ -27,13 +27,25 @@ export default function Home() {
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  // Preload images to ensure smooth transitions
+  // Optimized image preloading - only preload next few images
   useEffect(() => {
-    images.forEach((image) => {
+    // Preload current and next 2 images initially
+    const initialPreload = [0, 1, 2].map(offset => 
+      images[(currentImageIndex + offset) % images.length]
+    );
+    
+    initialPreload.forEach((src) => {
       const img = new Image();
-      img.src = image;
+      img.src = src;
     });
   }, []);
+
+  // Preload next image when index changes
+  useEffect(() => {
+    const nextIndex = (currentImageIndex + 1) % images.length;
+    const nextImg = new Image();
+    nextImg.src = images[nextIndex];
+  }, [currentImageIndex, images]);
 
   useEffect(() => {
     const interval = setInterval(() => {
