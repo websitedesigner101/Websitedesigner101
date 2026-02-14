@@ -27,6 +27,14 @@ export default function Home() {
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
+  // Preload images to ensure smooth transitions
+  useEffect(() => {
+    images.forEach((image) => {
+      const img = new Image();
+      img.src = image;
+    });
+  }, []);
+
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
